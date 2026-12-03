@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CineLista 🎬
 
-## Getting Started
+O CineLista é uma aplicação web desenvolvida como projeto acadêmico para a disciplina de Web III. O sistema permite organizar filmes e séries em uma coleção pessoal, acompanhar os títulos assistidos e gerenciar informações de cada obra.
 
-First, run the development server:
+## Funcionalidades
+
+- Cadastro de filmes e séries.
+- Edição das informações dos títulos.
+- Exclusão de títulos.
+- Marcação de títulos como assistidos ou pendentes.
+- Cadastro de capas por endereço de imagem (URL).
+- Exibição das capas no catálogo.
+- Pesquisa de títulos pelo nome.
+- Filtros por tipo, gênero e status.
+- Estatísticas da coleção.
+- Validação dos dados no servidor.
+- Interface responsiva com animações.
+
+## Tecnologias utilizadas
+
+- Next.js
+- React
+- JavaScript
+- CSS puro
+- NeonDB (PostgreSQL)
+- `@neondatabase/serverless`
+
+## Estrutura do projeto
+
+```text
+cinelista/
+├── app/
+│   ├── components/
+│   │   ├── catalogo.js
+│   │   └── title-actions.js
+│   ├── titulos/
+│   │   ├── novo/
+│   │   │   ├── form.js
+│   │   │   └── page.js
+│   │   └── [id]/
+│   │       └── editar/
+│   │           ├── form.js
+│   │           └── page.js
+│   ├── actions.js
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+├── db/
+│   └── schema.sql
+├── lib/
+│   └── db.js
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## Banco de dados
+
+O projeto utiliza o NeonDB, um banco de dados PostgreSQL em nuvem.
+
+A tabela `titulos` armazena:
+
+| Campo | Descrição |
+|---|---|
+| id | Identificador do título |
+| nome | Nome do filme ou série |
+| tipo | Filme ou série |
+| genero | Gênero da obra |
+| ano | Ano de lançamento |
+| nota | Nota atribuída ao título |
+| imagem_url | Endereço da imagem da capa |
+| assistido | Indica se o título foi assistido |
+| criado_em | Data de cadastro |
+
+O script de criação da tabela está disponível em `db/schema.sql`.
+
+## Como executar o projeto
+
+1. Instale o Node.js.
+2. Clone o repositório.
+3. Instale as dependências:
+
+```bash
+npm install
+```
+
+4. Crie um arquivo `.env.local` na raiz do projeto.
+5. Configure a variável de ambiente:
+
+```env
+DATABASE_URL="sua_url_de_conexao_do_neon"
+```
+
+6. Execute o projeto:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+7. Acesse `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Segurança
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+As credenciais de conexão com o banco de dados são armazenadas em variáveis de ambiente e não devem ser compartilhadas ou enviadas ao GitHub.
 
-## Learn More
+## Objetivo acadêmico
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O CineLista foi desenvolvido para aplicar os conhecimentos de desenvolvimento web, integração com banco de dados, operações CRUD, componentes React, Server Actions e estilização com CSS.
